@@ -119,7 +119,7 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    alarm_sys_func(sys_mode);/*调用函数*/
+    alarm_sys_func(2);/*调用函数*/
 
     /* while 循环：条件成立就反复执行 {} 里的代码 */
     
