@@ -118,7 +118,7 @@ int main(void)
   MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
   buzzer_init(); /* 让蜂鸣器引脚先处于关闭状态 */
-  user_beep();
+ 
   /* USER CODE END 2 */
 
   /* Infinite loop */
