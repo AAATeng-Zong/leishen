@@ -8,11 +8,13 @@
                 "d:\\2026暑期培训文件\\keil_proj_demo-8.6-8.8final\\keil_proj_demo-8.6-8.8final\\Drivers\\STM32F4xx_HAL_Driver\\Inc\\Legacy",
                 "d:\\2026暑期培训文件\\keil_proj_demo-8.6-8.8final\\keil_proj_demo-8.6-8.8final\\Drivers\\CMSIS\\Device\\ST\\STM32F4xx\\Include",
                 "d:\\2026暑期培训文件\\keil_proj_demo-8.6-8.8final\\keil_proj_demo-8.6-8.8final\\Drivers\\CMSIS\\Include",
+                "d:\\2026暑期培训文件\\keil_proj_demo-8.6-8.8final\\keil_proj_demo-8.6-8.8final\\user\\inc",
                 "d:\\2026暑期培训文件\\keil_proj_demo-8.6-8.8final\\keil_proj_demo-8.6-8.8final\\hardware\\inc",
                 "d:\\2026暑期培训文件\\keil_proj_demo-8.6-8.8final\\keil_proj_demo-8.6-8.8final\\MDK-ARM",
                 "d:\\2026暑期培训文件\\keil_proj_demo-8.6-8.8final\\keil_proj_demo-8.6-8.8final\\Core\\Src",
                 "d:\\2026暑期培训文件\\keil_proj_demo-8.6-8.8final\\keil_proj_demo-8.6-8.8final\\Drivers\\STM32F4xx_HAL_Driver\\Src",
                 "d:\\2026暑期培训文件\\keil_proj_demo-8.6-8.8final\\keil_proj_demo-8.6-8.8final\\hardware\\src",
+                "d:\\2026暑期培训文件\\keil_proj_demo-8.6-8.8final\\keil_proj_demo-8.6-8.8final\\user\\src",
                 "${default}"
             ],
             "defines": [
