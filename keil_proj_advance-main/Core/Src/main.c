@@ -97,7 +97,7 @@ int main(void)
   buzzer_on();
   HAL_Delay(100U);
   buzzer_off();
-
+  const uint8_t default_led = 0;  /*0号代表系统默认单灯，对应第一题第四小问*/
   /* 题目3完成后，在这里调用封装好的流水灯初始化/运行函数 */
 
   /* USER CODE END 2 */
@@ -109,9 +109,9 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    led_on();
+    led_ctl(default_led, 1);   // 点亮默认单灯 (对应 led_on(0U))
     HAL_Delay(250U);
-    led_off();
+    led_ctl(default_led, 0);   // 熄灭默认单灯 (对应 led_off(0U))
     HAL_Delay(250U);
   }
   /* USER CODE END 3 */
