@@ -109,9 +109,9 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    led_ctl(default_led, 1);   // 点亮默认单灯 (对应 led_on(0U))
+    led_ctl(4, 1);   // 点亮默认单灯 (对应 led_on(0U))
     HAL_Delay(250U);
-    led_ctl(default_led, 0);   // 熄灭默认单灯 (对应 led_off(0U))
+    led_ctl(4, 0);   // 熄灭默认单灯 (对应 led_off(0U))
     HAL_Delay(250U);
   }
   /* USER CODE END 3 */
