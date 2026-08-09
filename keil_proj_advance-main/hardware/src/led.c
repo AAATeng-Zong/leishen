@@ -83,7 +83,10 @@ void led_water_light(void)
     for(i = 1; i <= 4; i++)
     {
         // 先关闭所有灯
-        all_led_off();
+        led_off(1);
+        led_off(2);
+        led_off(3);
+        led_off(4);
         // 点亮当前灯
         led_on(i);
         // 延时
