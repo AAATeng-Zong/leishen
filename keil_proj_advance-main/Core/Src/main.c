@@ -24,7 +24,7 @@
 /* USER CODE BEGIN Includes */
 #include "led.h"
 #include "buzzer.h"
-
+#include "led_flow.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -99,7 +99,18 @@ int main(void)
   buzzer_off();
   const uint8_t default_led = 0;  /*0号代表系统默认单灯，对应第一题第四小问*/
   /* 题目3完成后，在这里调用封装好的流水灯初始化/运行函数 */
-
+  /**流水灯参数配置*LED编号*点亮时间*熄灭时间* */
+  led_flow_config flow_config =
+{
+    {
+        {1,250,100},
+        {2,250,100},
+        {3,250,100},
+        {4,250,100}
+    }
+};
+/* * 保存流水灯配置*/
+config_apply(flow_config);
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -107,7 +118,7 @@ int main(void)
   while (1)
   {
      /* * 四灯流水 * * LED1* LED2 * LED3 * LED4 * */
-    led_water_light();
+   blink();
 
   }
   /* USER CODE END 3 */

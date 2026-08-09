@@ -3,17 +3,17 @@
         {
             "name": "keil_proj_advance_keil_proj_advance",
             "includePath": [
-                "d:\\2026暑期培训文件\\keil_proj_advance-main（8.9）\\keil_proj_advance\\Core\\Inc",
-                "d:\\2026暑期培训文件\\keil_proj_advance-main（8.9）\\keil_proj_advance\\Drivers\\STM32H7xx_HAL_Driver\\Inc",
-                "d:\\2026暑期培训文件\\keil_proj_advance-main（8.9）\\keil_proj_advance\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\Legacy",
-                "d:\\2026暑期培训文件\\keil_proj_advance-main（8.9）\\keil_proj_advance\\Drivers\\CMSIS\\Device\\ST\\STM32H7xx\\Include",
-                "d:\\2026暑期培训文件\\keil_proj_advance-main（8.9）\\keil_proj_advance\\Drivers\\CMSIS\\Include",
-                "d:\\2026暑期培训文件\\keil_proj_advance-main（8.9）\\keil_proj_advance\\hardware\\inc",
-                "d:\\2026暑期培训文件\\keil_proj_advance-main（8.9）\\keil_proj_advance\\user\\inc",
-                "d:\\2026暑期培训文件\\keil_proj_advance-main（8.9）\\keil_proj_advance\\MDK-ARM",
-                "d:\\2026暑期培训文件\\keil_proj_advance-main（8.9）\\keil_proj_advance\\Core\\Src",
-                "d:\\2026暑期培训文件\\keil_proj_advance-main（8.9）\\keil_proj_advance\\hardware\\src",
-                "d:\\2026暑期培训文件\\keil_proj_advance-main（8.9）\\keil_proj_advance\\Drivers\\STM32H7xx_HAL_Driver\\Src",
+                "d:\\2026暑期培训文件\\keil_proj_advance-main（8.9）\\keil_proj_advance-main\\Core\\Inc",
+                "d:\\2026暑期培训文件\\keil_proj_advance-main（8.9）\\keil_proj_advance-main\\Drivers\\STM32H7xx_HAL_Driver\\Inc",
+                "d:\\2026暑期培训文件\\keil_proj_advance-main（8.9）\\keil_proj_advance-main\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\Legacy",
+                "d:\\2026暑期培训文件\\keil_proj_advance-main（8.9）\\keil_proj_advance-main\\Drivers\\CMSIS\\Device\\ST\\STM32H7xx\\Include",
+                "d:\\2026暑期培训文件\\keil_proj_advance-main（8.9）\\keil_proj_advance-main\\Drivers\\CMSIS\\Include",
+                "d:\\2026暑期培训文件\\keil_proj_advance-main（8.9）\\keil_proj_advance-main\\hardware\\inc",
+                "d:\\2026暑期培训文件\\keil_proj_advance-main（8.9）\\keil_proj_advance-main\\user\\inc",
+                "d:\\2026暑期培训文件\\keil_proj_advance-main（8.9）\\keil_proj_advance-main\\MDK-ARM",
+                "d:\\2026暑期培训文件\\keil_proj_advance-main（8.9）\\keil_proj_advance-main\\Core\\Src",
+                "d:\\2026暑期培训文件\\keil_proj_advance-main（8.9）\\keil_proj_advance-main\\hardware\\src",
+                "d:\\2026暑期培训文件\\keil_proj_advance-main（8.9）\\keil_proj_advance-main\\Drivers\\STM32H7xx_HAL_Driver\\Src",
                 "${default}"
             ],
             "defines": [
