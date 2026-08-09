@@ -16,16 +16,16 @@ void led_on(uint8_t led_num)
     {
         case 0:         // 这里没有 break，程序会继续往下执行到 case 1
         case 1: 
-            HAL_GPIO_WritePin(LED_GPIO_PORT, LED1_PIN, GPIO_PIN_RESET); // 控制物理引脚 PB3
+            HAL_GPIO_WritePin(LED_GPIO_PORT, LED1_PIN, GPIO_PIN_SET); // 控制物理引脚 PB3
             break;
         case 2: 
-            HAL_GPIO_WritePin(LED_GPIO_PORT, LED2_PIN, GPIO_PIN_RESET); // 控制物理引脚 PB4
+            HAL_GPIO_WritePin(LED_GPIO_PORT, LED2_PIN, GPIO_PIN_SET); // 控制物理引脚 PB4
             break;
         case 3: 
-            HAL_GPIO_WritePin(LED_GPIO_PORT, LED3_PIN, GPIO_PIN_RESET); // 控制物理引脚 PB5
+            HAL_GPIO_WritePin(LED_GPIO_PORT, LED3_PIN, GPIO_PIN_SET); // 控制物理引脚 PB5
             break;
         case 4: 
-            HAL_GPIO_WritePin(LED_GPIO_PORT, LED4_PIN, GPIO_PIN_RESET); // 控制物理引脚 PB6
+            HAL_GPIO_WritePin(LED_GPIO_PORT, LED4_PIN, GPIO_PIN_SET); // 控制物理引脚 PB6
             break;
         default:
             break;
@@ -43,16 +43,16 @@ if (led_num > 4) {
     {
         case 0:         // 同样，0号透传给1号
         case 1: 
-            HAL_GPIO_WritePin(LED_GPIO_PORT, LED1_PIN, GPIO_PIN_SET); // 熄灭 PB3
+            HAL_GPIO_WritePin(LED_GPIO_PORT, LED1_PIN, GPIO_PIN_RESET); // 熄灭 PB3
             break;
         case 2: 
-            HAL_GPIO_WritePin(LED_GPIO_PORT, LED2_PIN, GPIO_PIN_SET); // 熄灭 PB4
+            HAL_GPIO_WritePin(LED_GPIO_PORT, LED2_PIN, GPIO_PIN_RESET); // 熄灭 PB4
             break;
         case 3: 
-            HAL_GPIO_WritePin(LED_GPIO_PORT, LED3_PIN, GPIO_PIN_SET); // 熄灭 PB5
+            HAL_GPIO_WritePin(LED_GPIO_PORT, LED3_PIN, GPIO_PIN_RESET); // 熄灭 PB5
             break;
         case 4: 
-            HAL_GPIO_WritePin(LED_GPIO_PORT, LED4_PIN, GPIO_PIN_SET); // 熄灭 PB6
+            HAL_GPIO_WritePin(LED_GPIO_PORT, LED4_PIN, GPIO_PIN_RESET); // 熄灭 PB6
             break;
         default:
             break;
@@ -63,13 +63,13 @@ if (led_num > 4) {
  */
 void all_led_off(void)
 {
-    HAL_GPIO_WritePin(LED_GPIO_PORT,LED1_PIN,GPIO_PIN_SET);
+    HAL_GPIO_WritePin(LED_GPIO_PORT,LED1_PIN,GPIO_PIN_RESET);
 
-    HAL_GPIO_WritePin(LED_GPIO_PORT,LED2_PIN,GPIO_PIN_SET);
+    HAL_GPIO_WritePin(LED_GPIO_PORT,LED2_PIN,GPIO_PIN_RESET);
 
-    HAL_GPIO_WritePin(LED_GPIO_PORT,LED3_PIN,GPIO_PIN_SET);
+    HAL_GPIO_WritePin(LED_GPIO_PORT,LED3_PIN,GPIO_PIN_RESET);
 
-    HAL_GPIO_WritePin(LED_GPIO_PORT,LED4_PIN,GPIO_PIN_SET);
+    HAL_GPIO_WritePin(LED_GPIO_PORT,LED4_PIN,GPIO_PIN_RESET);
 }
 /**
  * @brief 流水灯函数
@@ -83,10 +83,7 @@ void led_water_light(void)
     for(i = 1; i <= 4; i++)
     {
         // 先关闭所有灯
-        led_off(1);
-        led_off(2);
-        led_off(3);
-        led_off(4);
+        all_led_off();
         // 点亮当前灯
         led_on(i);
         // 延时
