@@ -9,11 +9,12 @@
                 "d:\\2026暑期培训文件\\keil_proj_advance-main（8.9）\\keil_proj_advance-main\\Drivers\\CMSIS\\Device\\ST\\STM32H7xx\\Include",
                 "d:\\2026暑期培训文件\\keil_proj_advance-main（8.9）\\keil_proj_advance-main\\Drivers\\CMSIS\\Include",
                 "d:\\2026暑期培训文件\\keil_proj_advance-main（8.9）\\keil_proj_advance-main\\hardware\\inc",
+                "d:\\2026暑期培训文件\\keil_proj_advance-main（8.9）\\keil_proj_advance-main\\user\\inc",
+                "d:\\2026暑期培训文件\\keil_proj_advance-main（8.9）\\keil_proj_advance-main\\reference",
                 "d:\\2026暑期培训文件\\keil_proj_advance-main（8.9）\\keil_proj_advance-main\\MDK-ARM",
                 "d:\\2026暑期培训文件\\keil_proj_advance-main（8.9）\\keil_proj_advance-main\\Core\\Src",
                 "d:\\2026暑期培训文件\\keil_proj_advance-main（8.9）\\keil_proj_advance-main\\hardware\\src",
                 "d:\\2026暑期培训文件\\keil_proj_advance-main（8.9）\\keil_proj_advance-main\\Drivers\\STM32H7xx_HAL_Driver\\Src",
-                "d:\\2026暑期培训文件\\keil_proj_advance-main（8.9）\\keil_proj_advance-main\\reference",
                 "${default}"
             ],
             "defines": [

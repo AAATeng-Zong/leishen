@@ -20,7 +20,7 @@
 #include "main.h"
 #include "gpio.h"
 #include "led_flow.h"
-
+#include "led_state.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "led.h"
@@ -119,7 +119,7 @@ config_apply(flow_config);
   while (1)
   {
      /* * 四灯流水 * * LED1* LED2 * LED3 * LED4 * */
-   blink();
+     led_state_update();
 
   }
   /* USER CODE END 3 */
