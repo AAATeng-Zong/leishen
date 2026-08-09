@@ -40,6 +40,9 @@ static inline void led_ctl(uint8_t led_num, uint8_t is_on)
     }
     // 若传入的是 5, 6 等非法编号，跳过上面的 if，不操作引脚（满足要求3）
 }
+/* ========== 新增：流水灯函数声明 ========== */
+void all_led_off(void);
+void led_water_light(void);
 #ifdef __cplusplus
 }
 #endif

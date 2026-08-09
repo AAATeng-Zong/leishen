@@ -106,13 +106,9 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-    /* USER CODE END WHILE */
+     /* * 四灯流水 * * LED1* LED2 * LED3 * LED4 * */
+    led_water_light();
 
-    /* USER CODE BEGIN 3 */
-    led_ctl(4, 1);   // 点亮默认单灯 (对应 led_on(0U))
-    HAL_Delay(250U);
-    led_ctl(4, 0);   // 熄灭默认单灯 (对应 led_off(0U))
-    HAL_Delay(250U);
   }
   /* USER CODE END 3 */
 }
