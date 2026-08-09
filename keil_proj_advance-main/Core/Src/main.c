@@ -25,7 +25,7 @@
 /* USER CODE BEGIN Includes */
 #include "led.h"
 #include "buzzer.h"
-
+#include "buzzer_state.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -120,7 +120,7 @@ config_apply(flow_config);
   {
      /* * 四灯流水 * * LED1* LED2 * LED3 * LED4 * */
      led_state_update();
-
+     buzzer_update();
   }
   /* USER CODE END 3 */
 }
