@@ -25,6 +25,7 @@
 #include "led.h"
 #include "buzzer.h"
 #include "command_pack_queue.h"
+#include "state_machine.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -97,12 +98,8 @@ int main(void)
   HAL_Delay(100);
   buzzer_off();
 
-  /* 初始化队列，封一个测试包并入队：LED1、LED2 闪烁 3 次 */
-  packet_queue_init(&cmd_queue);
-
-  command_packet test_pkt;
-  command_pack_create(&test_pkt, 3U, LED_MASK_LED1 | LED_MASK_LED2);
-  packet_queue_push(&cmd_queue, &test_pkt);
+  /* 初始化状态机*/
+  state_machine_init();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -112,18 +109,11 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    /* 出队 -> 解包 -> LED 执行 */
-    command_packet recv_pkt;
-    uint8_t blink_count, led_mask;
-    if (packet_queue_pop(&cmd_queue, &recv_pkt))
-    {
-        if (command_pack_unpack(&recv_pkt, &blink_count, &led_mask))
-        {
-            command_led_execute(blink_count, led_mask);
-        }
-    }
-    /* USER CODE END 3 */
+    /* 状态机运行 */
+   state_machine_run();
   }
+    /* USER CODE END 3 */
+  
   /* USER CODE END 3 */
 }
 
