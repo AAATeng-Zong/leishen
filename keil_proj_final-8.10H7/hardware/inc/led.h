@@ -18,6 +18,11 @@ extern "C" {
 #define LED2_PIN      GPIO_PIN_4
 #define LED3_PIN      GPIO_PIN_5
 #define LED4_PIN      GPIO_PIN_6
+/* LED命令掩码 */
+#define LED_MASK_LED1  0x01U
+#define LED_MASK_LED2  0x02U
+#define LED_MASK_LED3  0x04U
+#define LED_MASK_LED4  0x08U
 
 /*
  * LED 引脚掩码：每颗 LED 对应一个位，可按位或组合

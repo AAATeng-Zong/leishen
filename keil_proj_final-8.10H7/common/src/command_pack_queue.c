@@ -17,30 +17,82 @@
 void packet_queue_init(packet_queue *q)
 {
     /* 在此实现 */
+    if(q==NULL)
+    {
+        return;
+    }
+    q->head=0;
+    q->tail=0;
+    q->count=0;
 }
 
 /* TODO: 入队，成功返回 true，队列满返回 false */
 bool packet_queue_push(packet_queue *q, const command_packet *pkt)
 {
     /* 在此实现 */
+    if(q==NULL||pkt==NULL)
+    {
+        return false;
+    }
+    /*判断队列是否满*/
+    if(packet_queue_is_full(q))
+    {
+        return false;
+    }
+    /*数据写入tail位置*/
+    q->buf[q->tail]=*pkt;
+    /*tail循环移动*/
+    q->tail=(q->tail+1)%PACKET_QUEUE_SIZE;
+    /*数量增加*/
+    q->count++;
+
+    return true;
 }
 
 /* TODO: 出队，将数据写入 *pkt，成功返回 true，队列空返回 false */
 bool packet_queue_pop(packet_queue *q, command_packet *pkt)
 {
     /* 在此实现 */
+    if(q==NULL||pkt==NULL)
+    {
+        return false;
+    }
+    //空队列
+    if (packet_queue_is_empty(q))
+    {
+        return false;
+    
+    }
+    /*读取head位置数据*/
+    *pkt=q->buf[q->head];
+    /*head循环移动*/
+    q->head=(q->head+1)%PACKET_QUEUE_SIZE;
+    q->count--;
+
+    return true;
 }
 
 /* TODO: 判空 */
 bool packet_queue_is_empty(const packet_queue *q)
 {
     /* 在此实现 */
+    if(q==NULL)
+    {
+        return true;
+    }
+
+    return q->count==0;
 }
 
 /* TODO: 判满 */
 bool packet_queue_is_full(const packet_queue *q)
 {
     /* 在此实现 */
+    if(q==NULL)
+    {
+        return false;
+    }
+    return q->count==PACKET_QUEUE_SIZE;
 }
 
 /* ================================================================
