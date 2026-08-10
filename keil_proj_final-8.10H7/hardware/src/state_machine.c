@@ -56,7 +56,7 @@ static void state_idle_run(void)
     );
 
     /*示例：收到启动指令*切换到运行状态*/
-    current_state=STATE_RUNNING;
+    current_state=STATE_ALARM;
 }
 /*RUNNING状态*LED流水灯*/
 static void state_running_run(void)
