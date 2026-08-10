@@ -143,6 +143,38 @@ void command_pack_create(command_packet *pkt, uint8_t blink_count, uint8_t led_m
 bool command_pack_unpack(const command_packet *pkt, uint8_t *blink_count, uint8_t *led_mask)
 {
     /* 在此实现 */
+    if(pkt==NULL||blink_count==NULL||led_mask==NULL)
+    {
+        return false;
+    }
+
+    /*拼接16位header*/
+    uint16_t header_word=((uint16_t)pkt->header[0]<<8)
+    |
+    pkt->header[1];
+    /*检查帧头*/
+    if(header_word!=HEADER_WORD)
+    {
+        return false;
+    }
+
+    /*校验checksum*/
+    uint8_t checksum=PACKET_CHECKSUM(pkt->header[0],pkt->header[1],pkt->cmd);
+
+    if(checksum!=pkt->checksum)
+    {
+        return false;
+    }
+
+    /*解包cmd*/
+    /*取高4位，右移4位*/
+    *blink_count=(pkt->cmd>>CMD_BLINK_SHIFT)
+    & 0x0FU;
+
+    /*取低4位*/
+    *led_mask=pkt->cmd&CMD_LED_MASK;
+
+    return true;
 }
 
 /* ================================================================
