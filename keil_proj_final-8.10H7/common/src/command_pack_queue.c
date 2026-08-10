@@ -113,6 +113,20 @@ bool packet_queue_is_full(const packet_queue *q)
 void command_pack_create(command_packet *pkt, uint8_t blink_count, uint8_t led_mask)
 {
     /* 在此实现 */
+    if(pkt==NULL)
+    {
+        return;
+    }
+    /*填入帧头*/
+    pkt->header[0]=HEADER_HIGH_BYTE;
+    pkt->header[1]=HEADER_HIGH_BYTE;
+
+    pkt->cmd=((blink_count<<CMD_BLINK_SHIFT)&0xF0U)
+    |
+    (led_mask&CMD_LED_MASK);
+
+    /*计算校验和*/
+    pkt->checksum=PACKET_CHECKSUM(pkt->header[0],pkt->header[1],pkt->cmd);
 }
 
 /* ================================================================
