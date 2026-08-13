@@ -19,6 +19,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "tim.h"
+#include "usart.h"
 #include "gpio.h"
 
 /* Private includes ----------------------------------------------------------*/
@@ -95,13 +96,11 @@ int main(void)
   MX_GPIO_Init();
   MX_TIM2_Init();
   MX_TIM3_Init();
+  MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
   Beep_Init();
   /* USER CODE END 2 */
-  led_all_off();
 
-   __HAL_TIM_SET_COMPARE(&htim3,TIM_CHANNEL_1,0);
-   __HAL_TIM_SET_COMPARE(&htim3,TIM_CHANNEL_2,0);
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
