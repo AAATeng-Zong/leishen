@@ -98,10 +98,7 @@ int main(void)
   /* USER CODE BEGIN 2 */
   Beep_Init();
   /* USER CODE END 2 */
-  led_all_off();
 
-   __HAL_TIM_SET_COMPARE(&htim3,TIM_CHANNEL_1,0);
-   __HAL_TIM_SET_COMPARE(&htim3,TIM_CHANNEL_2,0);
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
@@ -114,54 +111,39 @@ int main(void)
     /*-----------------判断是否正在按下---------------*/
     if(Key_Pressed)
     {
-      /*按键仍然按下，pc10由于上拉，所以按下时为0*/
-      if(HAL_GPIO_ReadPin(INPUT_1_GPIO_Port,INPUT_1_Pin)==GPIO_PIN_RESET)
-       {
-        /** 判断是否达到长按时间*/
-        if ((!LongPressHandled) &&
-        (HAL_GetTick() - Key_PressStart >= LONG_PRESS_TIME))
-        {
-           /* 长按 → 流水灯 */
-        system_state =STATE_WATER;
-
-        LongPressHandled = 1;
-
-         /* LED3、LED4关闭 */
-        TIM_Breath_Reset();
-
-        /* 状态切换蜂鸣器 */
-        Beep_Alarm(2);
-        }
+      /* 按键按下为高电平(SET)，按压期间蜂鸣器响 */
+      if(HAL_GPIO_ReadPin(INPUT_1_GPIO_Port,INPUT_1_Pin)==GPIO_PIN_SET)
+      {
+        BEEP_ON();
       }
 
-      /*按下松开*/
+      /* 按键松开(低电平)，根据按压时长切换状态 */
       else
       {
         uint32_t press_time;
 
+        /* 松开即停止蜂鸣器 */
+        BEEP_OFF();
+
         press_time=HAL_GetTick()-Key_PressStart;
 
-        press_time=0;
-
-        if (!LongPressHandled)
+        if (press_time>=LONG_PRESS_TIME)
         {
-          if (press_time<LONG_PRESS_TIME)
-          {
-            /*短按->呼吸灯*/
-            system_state=STATE_BREATH;
-
-            /*LED1、LED2关闭*/
-            led_all_off();
-            /*从0%重新开始呼吸*/
-            TIM_Breath_Reset();
-            /*状态切换蜂鸣器*/
-            Beep_Alarm(1);
-          }
-          
+          /* 长按 → 流水灯 */
+          system_state=STATE_WATER;
+          TIM_Breath_Reset();
         }
-        LongPressHandled=0;
-        
+        else
+        {
+          /* 短按 → 呼吸灯 */
+          system_state=STATE_BREATH;
+          led_all_off();
+          /* 从0%重新开始呼吸 */
+          TIM_Breath_Reset();
+        }
 
+        /*本次按键处理完毕，清除按下标志，等待下一次按键*/
+        Key_Pressed=0;
       }
 
     }
