@@ -18,6 +18,7 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "dma.h"
 #include "tim.h"
 #include "usart.h"
 #include "gpio.h"
@@ -28,6 +29,7 @@
 #include "Led.h"
 #include "EXTI_IRQHandler.h"
 #include "TIM_IRQHandler.h"
+#include "UART_IRQHandler.h"
 #define LONG_PRESS_TIME 1000
 
 volatile uint8_t system_state=STATE_IDLE;
@@ -94,11 +96,13 @@ int main(void)
 
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
+  MX_DMA_Init();
   MX_TIM2_Init();
   MX_TIM3_Init();
   MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
   Beep_Init();
+  UART_Start_Receive();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -111,89 +115,89 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
     /*-----------------判断是否正在按下---------------*/
-    if(Key_Pressed)
-    {
+    //if(Key_Pressed)
+    //{
       /*按键仍然按下，pc10由于上拉，所以按下时为0*/
-      if(HAL_GPIO_ReadPin(INPUT_1_GPIO_Port,INPUT_1_Pin)==GPIO_PIN_RESET)
-       {
+      //if(HAL_GPIO_ReadPin(INPUT_1_GPIO_Port,INPUT_1_Pin)==GPIO_PIN_RESET)
+       //{
         /** 判断是否达到长按时间*/
-        if ((!LongPressHandled) &&
-        (HAL_GetTick() - Key_PressStart >= LONG_PRESS_TIME))
-        {
+        //if ((!LongPressHandled) &&
+        //(HAL_GetTick() - Key_PressStart >= LONG_PRESS_TIME))
+        //{
            /* 长按 → 流水灯 */
-        system_state =STATE_WATER;
+        //system_state =STATE_WATER;
 
-        LongPressHandled = 1;
+        //LongPressHandled = 1;
 
          /* LED3、LED4关闭 */
-        TIM_Breath_Reset();
+       // TIM_Breath_Reset();
 
         /* 状态切换蜂鸣器 */
-        Beep_Alarm(2);
-        }
-      }
+        //Beep_Alarm(2);
+       // }
+    //  }
 
       /*按下松开*/
-      else
-      {
-        uint32_t press_time;
+      //else
+      // {
+      //   uint32_t press_time;
 
-        press_time=HAL_GetTick()-Key_PressStart;
+      //   press_time=HAL_GetTick()-Key_PressStart;
 
-        press_time=0;
+      //   press_time=0;
 
-        if (!LongPressHandled)
-        {
-          if (press_time<LONG_PRESS_TIME)
-          {
-            /*短按->呼吸灯*/
-            system_state=STATE_BREATH;
+      //   if (!LongPressHandled)
+      //   {
+      //     if (press_time<LONG_PRESS_TIME)
+      //     {
+      //       /*短按->呼吸灯*/
+      //       system_state=STATE_BREATH;
 
-            /*LED1、LED2关闭*/
-            led_all_off();
-            /*从0%重新开始呼吸*/
-            TIM_Breath_Reset();
-            /*状态切换蜂鸣器*/
-            Beep_Alarm(1);
-          }
+      //       /*LED1、LED2关闭*/
+      //       led_all_off();
+      //       /*从0%重新开始呼吸*/
+      //       TIM_Breath_Reset();
+      //       /*状态切换蜂鸣器*/
+      //       Beep_Alarm(1);
+      //     }
           
-        }
-        LongPressHandled=0;
+  //       }
+  //       LongPressHandled=0;
         
 
-      }
+  //     }
 
-    }
+  //   }
 
-  switch (system_state)
-  {
-  case STATE_IDLE:
-    led_all_off();
-    __HAL_TIM_SET_COMPARE(&htim3,TIM_CHANNEL_1,0);
-    __HAL_TIM_SET_COMPARE(&htim3,TIM_CHANNEL_2,0);
-    break;
+  // switch (system_state)
+  // {
+  // case STATE_IDLE:
+  //   led_all_off();
+  //   __HAL_TIM_SET_COMPARE(&htim3,TIM_CHANNEL_1,0);
+  //   __HAL_TIM_SET_COMPARE(&htim3,TIM_CHANNEL_2,0);
+  //   break;
 
-   case STATE_WATER:
-  __HAL_TIM_SET_COMPARE(&htim3,TIM_CHANNEL_1,0);
-  __HAL_TIM_SET_COMPARE(&htim3,TIM_CHANNEL_2,0);
-  led_water();
-  break;
+  //  case STATE_WATER:
+  // __HAL_TIM_SET_COMPARE(&htim3,TIM_CHANNEL_1,0);
+  // __HAL_TIM_SET_COMPARE(&htim3,TIM_CHANNEL_2,0);
+  // led_water();
+  // break;
 
-  case STATE_BREATH:
+  // case STATE_BREATH:
 
-  led_all_off();
-  break;
-
-
-  default:
-  system_state=STATE_IDLE;
-    break;
-  }
+  // led_all_off();
+  // break;
 
 
+  // default:
+  // system_state=STATE_IDLE;
+  //   break;
+  // }
 
 
-  }
+
+
+ }
   /* USER CODE END 3 */
 }
 

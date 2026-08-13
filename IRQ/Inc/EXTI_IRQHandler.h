@@ -3,7 +3,7 @@
 
 /*-------------------------Include---------------------*/
 #include "main.h"
-
+extern volatile uint8_t Beep_Trigger;
 /*按键状态*/
 extern volatile uint8_t Key_Pressed;
 /*按键按下的时间*/
