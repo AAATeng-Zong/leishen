@@ -7,55 +7,32 @@ void led_all_off(void)
     LED_OFF(2);
 }
 
-/*流水灯*/
+/*流水灯:两个灯交替点亮,任何时候一灯亮一灯灭*/
 void led_water(void)
 {
     static uint32_t last_tick=0;
     static uint8_t step=0;
 
-    /*每隔200ms左右换一次*/
-    if(HAL_GetTick()-last_tick<200)
+    /*每隔300ms切换一次*/
+    if(HAL_GetTick()-last_tick<300)
     {
         return;
     }
 
     last_tick=HAL_GetTick();
 
-    switch(step)
+    if(step==0)
     {
-        case 0:
-        /*LED1亮，LED2熄灭*/
+        /*LED1亮，LED2灭*/
         LED_ON(1);
         LED_OFF(2);
         step=1;
-        break;
-
-        case 1:
-        /*两个都灭*/
-        LED_OFF(1);
-        LED_OFF(2);
-        step=2;
-        break;
-
-        case 2:
+    }
+    else
+    {
         /*LED1灭，LED2亮*/
         LED_OFF(1);
         LED_ON(2);
-        step=3;
-        break;
-
-        case 3:
-        /*两个都灭*/
-        LED_OFF(1);
-        LED_OFF(2);
         step=0;
-        break;
-
-
-      default:
-          step=0;
-          break;
     }
-
-
 }

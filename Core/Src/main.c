@@ -28,6 +28,7 @@
 #include "EXTI_IRQHandler.h"
 #include "TIM_IRQHandler.h"
 #define LONG_PRESS_TIME 1000
+#define KEY_DEBOUNCE_MS 20
 
 volatile uint8_t system_state=STATE_IDLE;
 /* USER CODE END Includes */
@@ -101,51 +102,88 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
+  /* 按键消抖状态机:0=等待按下 1=消抖确认按下 2=按下中 3=消抖确认松开 */
+  static uint8_t  key_st = 0;
+  static uint32_t key_tick = 0;
+  static uint32_t press_start = 0;
+
   while (1)
   {
+		pin_state = HAL_GPIO_ReadPin(INPUT_1_GPIO_Port, INPUT_1_Pin);
      //led_water();
 		 //pin_state=HAL_GPIO_ReadPin(INPUT_1_GPIO_Port,INPUT_1_Pin);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    /*-----------------判断是否正在按下---------------*/
-    if(Key_Pressed)
+    /*-----------------按键消抖状态机-----------------*/
+    switch (key_st)
     {
-      /* 按键按下为高电平(SET)，按压期间蜂鸣器响 */
-      if(HAL_GPIO_ReadPin(INPUT_1_GPIO_Port,INPUT_1_Pin)==GPIO_PIN_SET)
-      {
-        BEEP_ON();
-      }
-
-      /* 按键松开(低电平)，根据按压时长切换状态 */
-      else
-      {
-        uint32_t press_time;
-
-        /* 松开即停止蜂鸣器 */
-        BEEP_OFF();
-
-        press_time=HAL_GetTick()-Key_PressStart;
-
-        if (press_time>=LONG_PRESS_TIME)
+      case 0: /* 等待按下 */
+        if (HAL_GPIO_ReadPin(INPUT_1_GPIO_Port, INPUT_1_Pin) == GPIO_PIN_SET)
         {
-          /* 长按 → 流水灯 */
-          system_state=STATE_WATER;
-          TIM_Breath_Reset();
+          key_st = 1;
+          key_tick = HAL_GetTick();
         }
-        else
+        break;
+
+      case 1: /* 消抖确认按下 */
+        if (HAL_GetTick() - key_tick >= KEY_DEBOUNCE_MS)
         {
-          /* 短按 → 呼吸灯 */
-          system_state=STATE_BREATH;
-          led_all_off();
-          /* 从0%重新开始呼吸 */
-          TIM_Breath_Reset();
+          if (HAL_GPIO_ReadPin(INPUT_1_GPIO_Port, INPUT_1_Pin) == GPIO_PIN_SET)
+          {
+            key_st = 2;
+            press_start = HAL_GetTick();
+            BEEP_ON();                       /* 按下,蜂鸣器响 */
+          }
+          else
+          {
+            key_st = 0;                      /* 是抖动,回到等待 */
+          }
         }
+        break;
 
-        /*本次按键处理完毕，清除按下标志，等待下一次按键*/
-        Key_Pressed=0;
-      }
+      case 2: /* 按下中,等待松开 */
+        if (HAL_GPIO_ReadPin(INPUT_1_GPIO_Port, INPUT_1_Pin) == GPIO_PIN_RESET)
+        {
+          key_st = 3;
+          key_tick = HAL_GetTick();
+        }
+        break;
 
+      case 3: /* 消抖确认松开 */
+        if (HAL_GetTick() - key_tick >= KEY_DEBOUNCE_MS)
+        {
+          if (HAL_GPIO_ReadPin(INPUT_1_GPIO_Port, INPUT_1_Pin) == GPIO_PIN_RESET)
+          {
+            uint32_t press_time = HAL_GetTick() - press_start;
+
+            BEEP_OFF();                      /* 松开,蜂鸣停 */
+
+            if (press_time >= LONG_PRESS_TIME)
+            {
+              /* 长按 → 流水灯 */
+              system_state = STATE_WATER;
+              TIM_Breath_Reset();
+            }
+            else
+            {
+              /* 短按 → 呼吸灯 */
+              system_state = STATE_BREATH;
+              led_all_off();
+              TIM_Breath_Reset();
+            }
+            key_st = 0;
+          }
+          else
+          {
+            key_st = 2;                      /* 还是按着,回到按下中 */
+          }
+        }
+        break;
+
+      default:
+        key_st = 0;
+        break;
     }
 
   switch (system_state)

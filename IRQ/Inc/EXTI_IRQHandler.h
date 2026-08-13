@@ -4,13 +4,9 @@
 /*-------------------------Include---------------------*/
 #include "main.h"
 
-/*按键状态*/
-extern volatile uint8_t Key_Pressed;
-/*按键按下的时间*/
-extern volatile uint32_t Key_PressStart;
-/*是否已经判断为长按*/
-extern volatile uint8_t LongPressHandled;
+/* 按键的按下/松开检测已移到 main.c 主循环中做软件消抖,
+   本文件只保留 EXTI 中断回调入口(定义见 EXTI_IRQHandIer.c) */
 
-void HAL_GPIO_EXIT_Callback(uint16_t GPIO_PIN);
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin);
 
 #endif
