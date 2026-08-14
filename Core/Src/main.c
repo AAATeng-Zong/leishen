@@ -22,7 +22,7 @@
 #include "tim.h"
 #include "usart.h"
 #include "gpio.h"
-
+#include <math.h>
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "Beep.h"
@@ -53,7 +53,11 @@ uint8_t pin_state=0;
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
+float sine_value=0.0f;
 
+float sine_phase=0.0f;
+
+uint32_t sine_last_tick=0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -194,7 +198,22 @@ int main(void)
   //   break;
   // }
 
+  if(HAL_GetTick()-sine_last_tick>=10)
+  {
+    sine_last_tick=HAL_GetTick();
+    
+    sine_value=sinf(sine_phase);
 
+    VOFA_SendFloat(sine_value);
+
+    sine_phase+=0.0628f;
+
+    if(sine_phase>=6.283185f)
+    {
+      sine_phase-=6.283185f;
+    }
+
+  }
 
 
  }

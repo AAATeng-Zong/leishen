@@ -10,7 +10,7 @@
 void UART_Start_Receive(void);
 
 
-
+void VOFA_SendFloat(float value);
 
 
 #endif
