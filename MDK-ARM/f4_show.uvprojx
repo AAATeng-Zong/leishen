@@ -476,6 +476,11 @@
               <FileType>1</FileType>
               <FilePath>../Core/Src/stm32f4xx_hal_timebase_tim.c</FilePath>
             </File>
+            <File>
+              <FileName>usart.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Core/Src/usart.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -556,6 +561,11 @@
               <FileType>1</FileType>
               <FilePath>../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_exti.c</FilePath>
             </File>
+            <File>
+              <FileName>stm32f4xx_hal_uart.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -595,6 +605,11 @@
               <FileName>TIM_IRQHandler.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\IRQ\Src\TIM_IRQHandler.c</FilePath>
+            </File>
+            <File>
+              <FileName>UART_IRQHandler.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\IRQ\Src\UART_IRQHandler.c</FilePath>
             </File>
           </Files>
         </Group>

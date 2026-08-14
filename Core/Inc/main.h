@@ -75,6 +75,9 @@ void Error_Handler(void);
 
 /*当前系统状态*/
 extern volatile uint8_t system_state;
+
+/* USART1 句柄(定义见 usart.c) */
+extern UART_HandleTypeDef huart1;
 /* USER CODE END Private defines */
 
 #ifdef __cplusplus

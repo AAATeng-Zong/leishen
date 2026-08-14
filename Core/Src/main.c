@@ -27,6 +27,8 @@
 #include "Led.h"
 #include "EXTI_IRQHandler.h"
 #include "TIM_IRQHandler.h"
+#include "usart.h"
+#include "UART_IRQHandler.h"
 #define LONG_PRESS_TIME 1000
 #define KEY_DEBOUNCE_MS 20
 
@@ -98,6 +100,8 @@ int main(void)
   MX_TIM3_Init();
   /* USER CODE BEGIN 2 */
   Beep_Init();
+  MX_USART1_UART_Init();
+  UART_Start_Receive();
   /* USER CODE END 2 */
 
   /* Infinite loop */
