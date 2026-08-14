@@ -198,22 +198,22 @@ int main(void)
   //   break;
   // }
 
-  if(HAL_GetTick()-sine_last_tick>=10)
-  {
-    sine_last_tick=HAL_GetTick();
+  // if(HAL_GetTick()-sine_last_tick>=10)
+  // {
+  //   sine_last_tick=HAL_GetTick();
     
-    sine_value=sinf(sine_phase);
+  //   sine_value=sinf(sine_phase);
 
-    VOFA_SendFloat(sine_value);
+  //   VOFA_SendFloat(sine_value);
 
-    sine_phase+=0.0628f;
+  //   sine_phase+=0.0628f;
 
-    if(sine_phase>=6.283185f)
-    {
-      sine_phase-=6.283185f;
-    }
+  //   if(sine_phase>=6.283185f)
+  //   {
+  //     sine_phase-=6.283185f;
+  //   }
 
-  }
+  // }
 
 
  }
