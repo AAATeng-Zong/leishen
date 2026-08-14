@@ -54,7 +54,24 @@ void MX_CAN1_Init(void)
     Error_Handler();
   }
   /* USER CODE BEGIN CAN1_Init 2 */
+ CAN_FilterTypeDef CAN_FilterConfig;//定义过滤器
+ /*--------------------------过滤器1---------------------------*/
+ CAN_FilterConfig.FilterActivation=ENABLE;
+ CAN_FilterConfig.SlaveStartFilterBank=14;
+ CAN_FilterConfig.FilterBank=0;
+ CAN_FilterConfig.FilterScale=CAN_FILTERSCALE_16BIT;
+ CAN_FilterConfig.FilterMode=CAN_FILTERMODE_IDLIST;
+ CAN_FilterConfig.FilterFIFOAssignment=CAN_FILTER_FIFO0;
+ CAN_FilterConfig.FilterIdHigh=(0x201<<5);
+ CAN_FilterConfig.FilterMaskIdHigh=(0x202<<5);
+ CAN_FilterConfig.FilterIdLow=(0x203<<5);
+ CAN_FilterConfig.FilterMaskIdLow=(0x204<<5);
+ if(HAL_CAN_ConfigFilter(&hcan1,&CAN_FilterConfig)!=HAL_OK)
+ {
+  Error_Handler();
+ }
 
+ if(HAL_CAN_Start(&hcan1)!=HAL_OK)
   /* USER CODE END CAN1_Init 2 */
 
 }
