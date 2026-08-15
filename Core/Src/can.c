@@ -62,6 +62,13 @@ void MX_CAN1_Init(void)
  CAN_FilterConfig.FilterScale=CAN_FILTERSCALE_16BIT;
  CAN_FilterConfig.FilterMode=CAN_FILTERMODE_IDLIST;
  CAN_FilterConfig.FilterFIFOAssignment=CAN_FILTER_FIFO0;
+ //FR0 FR1(32位) 标准帧11位 [15-5] 11位ID [4-0]其他
+ //扩展帧29位id [32-3] 29位ID [2-0] 其他：[2]:IDE(0:标准帧 1：扩展帧)
+ //((0x01010203 <<3) | 4)
+ //((0x01010203 <<3) | 4)&oxFFFF//低16位
+ //高16位((0x01010203 << 3) | 4)>>16
+ //0x000-0x7FF  11位标准帧
+ //0x00000000-0x1FFFFFFF 29位扩展帧
  CAN_FilterConfig.FilterIdHigh=(0x201<<5);
  CAN_FilterConfig.FilterMaskIdHigh=(0x202<<5);
  CAN_FilterConfig.FilterIdLow=(0x203<<5);
@@ -72,6 +79,16 @@ void MX_CAN1_Init(void)
  }
 
  if(HAL_CAN_Start(&hcan1)!=HAL_OK)
+ Error_Handler();
+
+ if(HAL_CAN_ActivateNotification(&hcan1,CAN_IT_RX_FIFO0_MSG_PENDING)!=HAL_OK)
+ {
+  Error_Handler();
+ }
+ if(HAL_CAN_ActivateNotification(&hcan1,CAN_IT_RX_FIFO1_MSG_PENDING)!=HAL_OK)
+ {
+  Error_Handler();
+ }
   /* USER CODE END CAN1_Init 2 */
 
 }
