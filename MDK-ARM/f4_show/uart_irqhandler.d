@@ -22,6 +22,7 @@ f4_show/uart_irqhandler.o: ..\IRQ\Src\UART_IRQHandler.c \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_dma.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_dma_ex.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_cortex.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_can.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_flash.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_flash_ex.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_flash_ramfunc.h \
@@ -30,4 +31,5 @@ f4_show/uart_irqhandler.o: ..\IRQ\Src\UART_IRQHandler.c \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim_ex.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_uart.h \
-  ..\Core\Inc\usart.h ..\IRQ\Inc\EXTI_IRQHandler.h
+  ..\Core\Inc\usart.h ..\IRQ\Inc\EXTI_IRQHandler.h ..\HDL\Inc\Beep.h \
+  ..\Core\Inc\gpio.h D:\MDK537\ARM\ARMCLANG\Bin\..\include\string.h
