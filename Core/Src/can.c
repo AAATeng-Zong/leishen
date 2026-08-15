@@ -59,8 +59,8 @@ void MX_CAN1_Init(void)
  CAN_FilterConfig.FilterActivation=ENABLE;                  //激活过滤器
  CAN_FilterConfig.SlaveStartFilterBank=14;                  //CAN1 CAN2的过滤器分割线，0~13给CAN1,14~27给CAN2
  CAN_FilterConfig.FilterBank=0;                             //使用第0个筛选组器
- CAN_FilterConfig.FilterScale=CAN_FILTERSCALE_16BIT;        //位宽
- CAN_FilterConfig.FilterMode=CAN_FILTERMODE_IDLIST;         //模式（列表/掩码）
+ CAN_FilterConfig.FilterScale=CAN_FILTERSCALE_32BIT;        //位宽
+ CAN_FilterConfig.FilterMode=CAN_FILTERMODE_IDMASK;         //模式（列表/掩码）
  CAN_FilterConfig.FilterFIFOAssignment=CAN_FILTER_FIFO0;    //用哪个FIFO的信箱
  //FR0 FR1(32位) 标准帧11位 [15-5] 11位ID [4-0]其他
  //扩展帧29位id [32-3] 29位ID [2-0] 其他：[2]:IDE(0:标准帧 1：扩展帧)
@@ -69,10 +69,10 @@ void MX_CAN1_Init(void)
  //高16位((0x01010203 << 3) | 4)>>16
  //0x000-0x7FF  11位标准帧
  //0x00000000-0x1FFFFFFF 29位扩展帧
- CAN_FilterConfig.FilterIdHigh=(0x201 << 5);                //基准高位 FR0高16位
- CAN_FilterConfig.FilterMaskIdHigh=(0x202 << 5);            //掩码高位 FR1高16位
- CAN_FilterConfig.FilterIdLow=(0x203 << 5);                 //基准低位 FR0低16位
- CAN_FilterConfig.FilterMaskIdLow=(0x204 << 5);             //掩码低位 FR1低16位
+ CAN_FilterConfig.FilterIdHigh=(((0x01020101<<3)|4)>>16);                //基准高位 FR0高16位
+ CAN_FilterConfig.FilterMaskIdHigh=0xFFFF;            //掩码高位 FR1高16位
+ CAN_FilterConfig.FilterIdLow=(((0x01020101<<3)|4)&0xFFFF);                 //基准低位 FR0低16位
+ CAN_FilterConfig.FilterMaskIdLow=0xFFFF;             //掩码低位 FR1低16位
  if(HAL_CAN_ConfigFilter(&hcan1,&CAN_FilterConfig)!=HAL_OK) //应用插件中
  {
   Error_Handler();

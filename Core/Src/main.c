@@ -31,6 +31,7 @@
 #include "EXTI_IRQHandler.h"
 #include "TIM_IRQHandler.h"
 #include "UART_IRQHandler.h"
+#include "CAN_IRQHandler.h"
 #define LONG_PRESS_TIME 1000
 
 volatile uint8_t system_state=STATE_IDLE;
@@ -117,6 +118,21 @@ int main(void)
   {
      //led_water();
 		 //pin_state=HAL_GPIO_ReadPin(INPUT_1_GPIO_Port,INPUT_1_Pin);
+     if(Beep_Trigger!=0)
+     {
+      uint8_t beep_times=Beep_Trigger;
+      Beep_Trigger=0;
+
+      Beep_Alarm(beep_times);       //阻塞响 beep_times 声
+
+      if(CAN_Reply)                 //响完后回消息
+      {
+       CAN_Reply=0;
+       uint8_t reply[8]={'O','K',0,0,0,0,0,0};
+       CAN_SendExtData(0x02010101,reply,2);   //回 0x02010101，DLC=2，发"OK"
+      }
+     }
+
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -175,19 +191,39 @@ int main(void)
 
   //   }
 
-  // switch (system_state)
-  // {
-  // case STATE_IDLE:
-  //   led_all_off();
+  switch (system_state)
+  {
+  
+    led_all_off();
   //   __HAL_TIM_SET_COMPARE(&htim3,TIM_CHANNEL_1,0);
   //   __HAL_TIM_SET_COMPARE(&htim3,TIM_CHANNEL_2,0);
   //   break;
 
-  //  case STATE_WATER:
+   case STATE_WATER:
   // __HAL_TIM_SET_COMPARE(&htim3,TIM_CHANNEL_1,0);
   // __HAL_TIM_SET_COMPARE(&htim3,TIM_CHANNEL_2,0);
-  // led_water();
-  // break;
+  led_water();
+  break;
+
+  case STATE_IDLE:
+  default:
+    led_all_off();
+    break;
+  }
+
+  if(CAN_Led_Reply)
+  {
+    CAN_Led_Reply=0;
+    uint8_t reply[8]={'O','K',(system_state==STATE_WATER)?1:0,0,0,0,0,0};
+    CAN_SendExtData(0x02010201,reply,3);
+  }
+
+
+
+
+
+
+
 
   // case STATE_BREATH:
 
